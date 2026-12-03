@@ -353,3 +353,24 @@ async def test_authn_client_credentials_revoke_cleanup(
     async with authn_db.async_session() as sesh:
         assert await Revocation.check(sesh, token_id) is False
         await sesh.commit()
+
+
+def test_authn_client_credentials_rejects_single_char_key():
+    """Regression: a string secret must not be split into one-char keys."""
+    from app.server.authn.client_credentials import (
+        ClientCredentialsAuthnConfig,
+        decode_jwt,
+    )
+
+    driver = ClientCredentialsAuthnConfig(secret="something").driver
+    assert driver._keys == ["something"]
+
+    claims = {"jti": "x", "sub": "a", "scope": "default", "iat": 0, "exp": 2**40}
+    for key in set("something"):
+        forged = jwt.encode(claims, key, algorithm="HS256")
+        with pytest.raises(jwt.InvalidTokenError):
+            decode_jwt(forged, driver._keys, driver._algorithms)
+
+    # The full secret still works.
+    good = jwt.encode(claims, "something", algorithm="HS256")
+    assert decode_jwt(good, driver._keys, driver._algorithms).sub == "a"

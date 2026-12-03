@@ -56,10 +56,6 @@ jobs:
         if: steps.api.outputs.release == 'true'
         uses: astral-sh/setup-uv@v8.1.0
 
-      - name: Set up Python3.x
-        if: steps.api.outputs.release == 'true'
-        uses: actions/setup-python@v6
-
       - name: Install development dependencies
         if: steps.api.outputs.release == 'true'
         run: uv sync --locked --dev
@@ -82,7 +78,7 @@ jobs:
             exit 0
           fi
 
-          API_VERSION=$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          API_VERSION=$(uv run python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
           git commit -m "[auto] Update API docs for v$API_VERSION"
 
       - name: Tag API based on pyproject.toml version
