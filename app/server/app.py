@@ -106,7 +106,7 @@ app = FastAPI(
     title="Race Blind Charging",
     description="See /api/v1/docs for more information.",
     contact={"name": "Joe Nudell", "email": "jnudell@hks.harvard.edu"},
-    license={"name": "MIT License", "url": "https://opensource.org/license/mit/"},
+    license_info={"name": "MIT License", "url": "https://opensource.org/license/mit/"},
 )
 
 # Share state between main app and generated app.
