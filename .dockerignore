@@ -19,3 +19,4 @@ Dockerfile
 .venv
 pytest.ini
 conftest.py
+**/.terraform

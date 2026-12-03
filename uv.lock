@@ -609,7 +609,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.2.1,<3.0.0" },
     { name = "pyjwt", specifier = ">=2.13.0,<3.0.0" },
     { name = "pyodbc", specifier = ">=5.3.0,<6.0.0" },
-    { name = "python-glowplug", specifier = ">=0.3.12" },
+    { name = "python-glowplug", specifier = ">=0.3.16" },
     { name = "python-hcl2", specifier = ">=8.1.2,<9.0.0" },
     { name = "pytz", specifier = "==2026.2" },
     { name = "redis", specifier = ">=8.0.1,<9.0.0" },
@@ -1587,7 +1587,7 @@ name = "librt"
 version = "0.17.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "mypy-extensions" },
+    { name = "mypy-extensions", marker = "python_full_version < '3.15' or platform_python_implementation != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ed/82/9b31a8cd0fe33fde43132f43d2dab766976afc0d3d0763ea6082c4385b22/librt-0.17.0.tar.gz", hash = "sha256:fd18d1f708f78577556a7d76505048b9e3ad6ff61b8d9c91616a5a3f1e6c770b", size = 240190, upload-time = "2026-11-19T14:10:49.327Z" }
 wheels = [
@@ -3016,16 +3016,16 @@ wheels = [
 
 [[package]]
 name = "python-glowplug"
-version = "0.3.14"
+version = "0.3.16"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alembic" },
     { name = "pydantic" },
     { name = "sqlalchemy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a2/bf/b43b2161c00350ddc86e97d7b5d395b9390937bfb8d954c2d4d39a3bcd7d/python_glowplug-0.3.14.tar.gz", hash = "sha256:68bd316e718d7883341eb6575ccc484c13d74e44f0a1d38cff4c3861fd7bb7d6", size = 6830, upload-time = "2026-12-03T15:17:24.077Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8e/80/767ce194aac3529f7612cf4414553d8bb253fed77458f140894134554ec5/python_glowplug-0.3.16.tar.gz", hash = "sha256:8a5a3ed6a5cf44d8bc975cda933546069c3131374352c916f2d0bf0d733a4bc2", size = 7933, upload-time = "2026-12-03T23:35:48.39Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/54/06/f57538e5303a48daf33e28b59b2318f859caed6a56a403240a90466d96d7/python_glowplug-0.3.14-py3-none-any.whl", hash = "sha256:b526664d5ca45e7ee035c79ec486a0bb073f2bce3794086cbbe64e3f1fd5f1aa", size = 7889, upload-time = "2026-12-03T15:17:23.059Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/be/027b0c5252b36d62da334175d944ab7791e7ac8430c297f90eb3fab005dd/python_glowplug-0.3.16-py3-none-any.whl", hash = "sha256:7237b97c9e99a6e0560429e15c131c2ca00f0a6c25d1b1c932714d885ef4d7e5", size = 9161, upload-time = "2026-12-03T23:35:47.483Z" },
 ]
 
 [[package]]
