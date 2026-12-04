@@ -144,6 +144,16 @@ def worker(
     """
     import socket
 
+    import billiard
+
+    # billiard (>= 4.3) spawns pool processes instead of forking them on macOS.
+    # A spawned child doesn't inherit the parent's task-tracing state, and
+    # Celery only rebuilds it in the child when this variable is set. Without
+    # it, every task fails in `fast_trace_task` with "not enough values to
+    # unpack (expected 3, got 0)". Linux still forks, so this is a no-op there.
+    if billiard.get_context().get_start_method() != "fork":
+        os.environ.setdefault("FORKED_BY_MULTIPROCESSING", "1")
+
     from app.server.config import config
     from app.server.tasks import get_liveness_app, queue
 

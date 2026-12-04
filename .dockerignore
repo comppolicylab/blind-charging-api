@@ -16,6 +16,8 @@ __pycache__/
 config.*.toml
 .vscode
 Dockerfile
-.venv
+**/.venv
 pytest.ini
 conftest.py
+**/.terraform
+**/*.tfvars

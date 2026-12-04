@@ -124,9 +124,11 @@ class MockCallbackServer(BackgroundServer):
         # Add a handler to return a test PDF for redaction
         app.get("/test_document.pdf")(self._return_test_document)
         # Add a handler for any fallback request
-        app.route(
-            "/{full_path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"]
-        )(self._track_request)
+        app.add_route(
+            "/{full_path:path}",
+            self._track_request,
+            methods=["GET", "POST", "PUT", "DELETE", "PATCH"],
+        )
 
         self._port = self._find_free_port()
         self._host = "127.0.0.1"

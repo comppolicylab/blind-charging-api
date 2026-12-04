@@ -29,10 +29,8 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v8.1.0
 
-      - name: Set up Python3.x
-        uses: actions/setup-python@v6
-        id: py
-
+      # uv installs the Python version pinned in .python-version.
+      # (actions/setup-python lacks builds for newer runner images.)
       - name: Get requirements
         working-directory: ${{env.wd}}
         run: |

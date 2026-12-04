@@ -131,7 +131,9 @@ class ClientCredentialsAuthnDriver(BaseAuthnDriver):
         expiry_seconds: int,
     ):
         self._store = store
-        self._keys = list(secret) if isinstance(secret, str) else secret
+        self._keys = [secret] if isinstance(secret, str) else list(secret)
+        if not self._keys or not all(self._keys):
+            raise ValueError("At least one non-empty JWT secret is required")
         self._algorithms = algorithms
         self._expiry_seconds = expiry_seconds
 

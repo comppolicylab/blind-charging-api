@@ -26,9 +26,21 @@ add corresponding functions in `./handlers`.
 
 ### Driver
 
-Install the MS ODBC driver for your operating system, for example using these instructions:
+Install the MS ODBC Driver 18 for your operating system, for example using these instructions:
 
 https://learn.microsoft.com/en-us/sql/connect/odbc/linux-mac/install-microsoft-odbc-driver-sql-server-macos?view=sql-server-ver16
+
+Driver 18 encrypts connections by default, so a local Docker database (which
+uses a self-signed certificate) needs `TrustServerCertificate`:
+
+```toml
+[experiments.store]
+engine = "mssql"
+# ...
+extra_params = { TrustServerCertificate = true }
+```
+
+Do not set `TrustServerCertificate` when connecting to Azure SQL.
 
 ### Start a dev database
 
