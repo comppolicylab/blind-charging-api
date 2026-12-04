@@ -492,8 +492,8 @@ wheels = [
 
 [[package]]
 name = "bc2"
-version = "0.8.8"
-source = { git = "https://github.com/comppolicylab/bc2.git#b6e3df48c9dcf0a7f60c9bcd368afc1852b62dfa" }
+version = "0.8.10"
+source = { git = "https://github.com/comppolicylab/bc2.git#8851b74d3e85877de2ce927e71231aaadc580ae0" }
 dependencies = [
     { name = "azure-ai-documentintelligence" },
     { name = "azure-identity" },
@@ -592,7 +592,7 @@ requires-dist = [
     { name = "azure-storage-blob", specifier = ">=12.20.0,<13.0.0" },
     { name = "bc2", git = "https://github.com/comppolicylab/bc2.git" },
     { name = "celery", specifier = ">=5.6,<6.0.0" },
-    { name = "certifi", specifier = ">=2026.6.17,<2027.0.0" },
+    { name = "certifi", specifier = ">=2026.10.18,<2027.0.0" },
     { name = "fakeredis", specifier = ">=2.36.1" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.136.3,<1.0.0" },
     { name = "flower", specifier = ">=2.0.1,<3.0.0" },
@@ -607,7 +607,7 @@ requires-dist = [
     { name = "opentelemetry-sdk", specifier = ">=1.27.0,<2.0.0" },
     { name = "pydantic", specifier = ">=2.7.1,<3.0.0" },
     { name = "pydantic-settings", specifier = ">=2.2.1,<3.0.0" },
-    { name = "pyjwt", specifier = ">=2.13.0,<3.0.0" },
+    { name = "pyjwt", specifier = ">=2.14.0,<3.0.0" },
     { name = "pyodbc", specifier = ">=5.3.0,<6.0.0" },
     { name = "python-glowplug", specifier = ">=0.3.16" },
     { name = "python-hcl2", specifier = ">=8.1.2,<9.0.0" },
@@ -2902,11 +2902,11 @@ wheels = [
 
 [[package]]
 name = "pypdf"
-version = "6.20.0"
+version = "6.21.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/45/7e/d08c72b29e89b1ad14acaae817685ca06bac93691bddfd4fac08a703e5b0/pypdf-6.20.0.tar.gz", hash = "sha256:72b1e897fef7f5bbed7f2a93881a4861d98dbf25ae39981c8a023583239edbda", size = 7072602, upload-time = "2026-10-09T10:49:39.165Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1e/e1/ec8f4d155c997c45917153a5521e60d6ee6389d68abdcbc8e44e564caffc/pypdf-6.21.4.tar.gz", hash = "sha256:c8817e3f888d47a087872ded69812c1ef30cacb871d6e053e0c00bbaf0bc2163", size = 7109255, upload-time = "2026-10-28T17:00:54.81Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/18/42/a945f65cc61c739ec80f4112c4b78ed1791f25d33f45f19389c9c9e247e2/pypdf-6.20.0-py3-none-any.whl", hash = "sha256:f003fc2014814d264fe7dd3f9d435c158e23e1a85a2233f87a0a2d6d21c914ad", size = 401710, upload-time = "2026-10-09T10:49:36.882Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/4b/77e8ad4ac42c9d93600f40541a50e9feb3a61d2bbee2d76f659346072051/pypdf-6.21.4-py3-none-any.whl", hash = "sha256:33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c", size = 410430, upload-time = "2026-10-28T17:00:53.146Z" },
 ]
 
 [[package]]
