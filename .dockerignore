@@ -20,3 +20,4 @@ Dockerfile
 pytest.ini
 conftest.py
 **/.terraform
+**/*.tfvars
