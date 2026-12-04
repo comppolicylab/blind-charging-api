@@ -1,9 +1,10 @@
-FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim AS buildbox
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS buildbox
 
-RUN apt-get update && apt-get install -y apt-transport-https curl gnupg2 git gcc
-RUN curl -sSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
-RUN curl -sSL https://packages.microsoft.com/config/debian/12/prod.list \
-    | sed 's|deb \[|deb [signed-by=/usr/share/keyrings/microsoft-prod.gpg |' \
+RUN apt-get update && apt-get install -y curl gnupg2 git gcc
+# Microsoft signs its Debian 13 repo with the 2025 key, not the older microsoft.asc.
+RUN curl -sSL https://packages.microsoft.com/keys/microsoft-2025.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+# The Debian 13 repo file already points `signed-by` at the keyring above.
+RUN curl -sSL https://packages.microsoft.com/config/debian/13/prod.list \
     > /etc/apt/sources.list.d/mssql-release.list
 RUN apt-get update \
     && apt-get install -y -V openssh-client \
