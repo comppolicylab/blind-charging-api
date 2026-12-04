@@ -12,8 +12,13 @@ import psutil
 import yaml
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
-from psutil._common import snetio
 from sqlalchemy import text
+
+try:
+    # psutil >= 7.2 moved its namedtuple types into `_ntuples`.
+    from psutil._ntuples import snetio
+except ImportError:  # pragma: no cover
+    from psutil._common import snetio  # type: ignore[attr-defined,no-redef]
 
 from ..logo import api_logo, cpl_logo
 from .config import config

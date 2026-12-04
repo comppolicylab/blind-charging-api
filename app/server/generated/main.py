@@ -13,7 +13,7 @@ app = FastAPI(
     description='This API lets an application communicate with the CPL Blind Charging module via an HTTP REST API.\n',
     version='0.9.0',
     contact={'name': 'Joe Nudell', 'email': 'jnudell@hks.harvard.edu'},
-    license={'name': 'MIT License', 'url': 'https://opensource.org/license/mit/'},
+    license_info={'name': 'MIT License', 'url': 'https://opensource.org/license/mit/'},
 )
 
 app.include_router(experiments.router)
