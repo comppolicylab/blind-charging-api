@@ -1,11 +1,11 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <4.0"
 
 [[package]]
 name = "alligater"
-version = "0.5.4"
-source = { git = "https://github.com/comppolicylab/alligater.git#84b3c9332703c45d402d657eeac0a7a299d48e8d" }
+version = "0.5.5"
+source = { git = "https://github.com/comppolicylab/alligater.git#a1ad3a4f0d207cf21e3cc0304c370930ca63248c" }
 dependencies = [
     { name = "antlr4-python3-runtime" },
     { name = "mmh3" },
